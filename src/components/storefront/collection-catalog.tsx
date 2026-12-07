@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal, RotateCcw, MessageCircle, Check } from "lucide-react";
+import { toast } from "sonner";
 import { STANDARD_SIZES } from "@/lib/constants";
 import { getWhatsAppUrl } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -131,8 +132,8 @@ export function CollectionCatalog({
           append ? [...prev, ...data.products] : data.products
         );
         setTotal(data.total);
-      } catch (err) {
-        console.error(err);
+      } catch {
+        toast.error("Could not load pieces. Please try again.");
       } finally {
         setLoading(false);
         setLoadingMore(false);
