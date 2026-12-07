@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FAF8F5;
+  --color-foreground: #1F1629;
+
+  --color-plum: #3B1E6D;
+  --color-plum-hover: #2D1654;
+  --color-orchid: #8E44AD;
+  --color-lilac: #F3EDF7;
+  --color-ivory: #FAF8F5;
+  --color-cream: #F5F2EE;
+  --color-ink: #1F1629;
+  --color-muted: #62566E;
+  --color-border-soft: #E7DFF0;
+  --color-whatsapp: #15803D;
+  --color-whatsapp-hover: #166534;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Accessible keyboard focus ring across all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--color-orchid);
+    outline-offset: 2px;
+  }
+}
+
+/* Safe-area padding helpers for mobile bottom sticky bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.bottom-safe-float {
+  bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+}
+
+/* Hide horizontal scrollbar on snap-scroll carousels while keeping touch swipe smooth */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
